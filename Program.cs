@@ -49,23 +49,38 @@ namespace SmartDeliverySystem;
            b) How can private fields and public properties improve this design?
         */
         // ANSWER :
-        a) Problems:
-        1 - All fields are public, so any code can read / write them directly(no control).
-            2- No validation: Weight or DeliveryFee can be negative/zero,
-               and Description can be null, empty or whitespace.
-            3- No way to make a value read-only (e.g.a tracking code) or restrict who can set it
-               (e.g.DeliveryFee should only be changed through a controlled method).
-            4- The internal representation is exposed: changing a field's type/name later
-               breaks every piece of code that uses it.
-            5- Calculated values (like estimated cost) can't be kept consistent automatically.
-        
-         b) Using private fields + public properties:
-            1- Fields become hidden(private); the outside world only uses properties.
-            2- The set accessor can validate the value and reject invalid data
-               (keeping the previous valid value).
-            3- We can make properties read-only(get only) or give them a private setter.
-            4- We can change the internal implementation later without breaking users.
-            5- We can add calculated properties(e.g.EstimatedCost) that are computed on request.
+        //a) Problems:
+        //1 - All fields are public, so any code can read / write them directly(no control).
+        //    2- No validation: Weight or DeliveryFee can be negative/zero,
+        //       and Description can be null, empty or whitespace.
+        //    3- No way to make a value read-only (e.g.a tracking code) or restrict who can set it
+        //       (e.g.DeliveryFee should only be changed through a controlled method).
+        //    4- The internal representation is exposed: changing a field's type/name later
+        //       breaks every piece of code that uses it.
+        //    5- Calculated values (like estimated cost) can't be kept consistent automatically.
+
+        // b) Using private fields + public properties:
+        //    1- Fields become hidden(private); the outside world only uses properties.
+        //    2- The set accessor can validate the value and reject invalid data
+        //       (keeping the previous valid value).
+        //    3- We can make properties read-only(get only) or give them a private setter.
+        //    4- We can change the internal implementation later without breaking users.
+        //    5- We can add calculated properties(e.g.EstimatedCost) that are computed on request.
+        #endregion
+        #region Question(3)
+        /* Part 02 - Practical - 1
+           Create a DeliveryAddress struct with City (string), Street (string),
+           BuildingNumber (int), a constructor that initializes all fields, and a
+           GetFullAddress() method that returns the complete address as one string.
+           Create one DeliveryAddress value, copy it into a second variable, modify the copy,
+           and print both values to prove that the original did not change.
+        */
+        DeliveryAddress originalAddress = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+        DeliveryAddress copiedAddress = originalAddress;   
+        copiedAddress.Street = "Makram Ebeid Street";
+        copiedAddress.BuildingNumber = 20;
+        Console.WriteLine("Original Address: " + originalAddress.GetFullAddress());
+        Console.WriteLine("Copied Address: " + copiedAddress.GetFullAddress());
         #endregion
 
 
