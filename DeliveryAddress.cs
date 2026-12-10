@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace SmartDeliverySystem;
-
+namespace SmartDeliverySystem
+{
     public struct DeliveryAddress
     {
         public string City;
@@ -22,3 +22,4 @@ namespace SmartDeliverySystem;
             return $"{BuildingNumber} {Street}, {City}";
         }
     }
+}
