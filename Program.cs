@@ -104,6 +104,20 @@ namespace SmartDeliverySystem
             Console.WriteLine($"Description: {testShipment.Description} (kept previous valid value)");
             Console.WriteLine($"Estimated Cost: {testShipment.EstimatedCost} EGP");
             #endregion
+            #region Question(5)
+            /* Part 02 - Practical - 2 (Constructor Overloading)
+               Add constructor overloading to Shipment:
+                 - First constructor receives only trackingCode and uses default values:
+                   Description = "Unknown", Weight = 1, DeliveryFee = 50, and a default destination.
+                 - Second constructor receives trackingCode, description, weight, deliveryFee, destination.
+                 - Each constructor must initialize the object with valid data.
+            */
+            Shipment defaultShipment = new Shipment("SH-000");
+            Shipment fullShipment = new Shipment("SH-001", "Book", 0.5, 30, originalAddress);
+            defaultShipment.PrintShipment();
+            Console.WriteLine();
+            fullShipment.PrintShipment();
+            #endregion
 
 
 
