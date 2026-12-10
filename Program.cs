@@ -75,12 +75,12 @@ namespace SmartDeliverySystem
                Create one DeliveryAddress value, copy it into a second variable, modify the copy,
                and print both values to prove that the original did not change.
             */
-            DeliveryAddress originalAddress = new DeliveryAddress("Cairo", "Tahrir Street", 15);
-            DeliveryAddress copiedAddress = originalAddress;
-            copiedAddress.Street = "Makram Ebeid Street";
-            copiedAddress.BuildingNumber = 20;
-            Console.WriteLine("Original Address: " + originalAddress.GetFullAddress());
-            Console.WriteLine("Copied Address: " + copiedAddress.GetFullAddress());
+            //DeliveryAddress originalAddress = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+            //DeliveryAddress copiedAddress = originalAddress;
+            //copiedAddress.Street = "Makram Ebeid Street";
+            //copiedAddress.BuildingNumber = 20;
+            //Console.WriteLine("Original Address: " + originalAddress.GetFullAddress());
+            //Console.WriteLine("Copied Address: " + copiedAddress.GetFullAddress());
             #endregion
             #region Question(4)
             /* Part 02 - Practical - 2
@@ -97,12 +97,12 @@ namespace SmartDeliverySystem
                  - Destination: public read/write.
                  - EstimatedCost: calculated = DeliveryFee + (Weight * 5), not stored in a field.
             */
-            Shipment testShipment = new Shipment("T-1", "Phone", 2, 80, originalAddress);
-            testShipment.Weight = -5;               // invalid -> ignored
-            testShipment.Description = "   ";       // invalid -> ignored
-            Console.WriteLine($"Weight: {testShipment.Weight} (kept previous valid value)");
-            Console.WriteLine($"Description: {testShipment.Description} (kept previous valid value)");
-            Console.WriteLine($"Estimated Cost: {testShipment.EstimatedCost} EGP");
+            //Shipment testShipment = new Shipment("T-1", "Phone", 2, 80, originalAddress);
+            //testShipment.Weight = -5;               // invalid -> ignored
+            //testShipment.Description = "   ";       // invalid -> ignored
+            //Console.WriteLine($"Weight: {testShipment.Weight} (kept previous valid value)");
+            //Console.WriteLine($"Description: {testShipment.Description} (kept previous valid value)");
+            //Console.WriteLine($"Estimated Cost: {testShipment.EstimatedCost} EGP");
             #endregion
             #region Question(5)
             /* Part 02 - Practical - 2 (Constructor Overloading)
@@ -112,11 +112,11 @@ namespace SmartDeliverySystem
                  - Second constructor receives trackingCode, description, weight, deliveryFee, destination.
                  - Each constructor must initialize the object with valid data.
             */
-            Shipment defaultShipment = new Shipment("SH-000");
-            Shipment fullShipment = new Shipment("SH-001", "Book", 0.5, 30, originalAddress);
-            defaultShipment.PrintShipment();
-            Console.WriteLine();
-            fullShipment.PrintShipment();
+            //Shipment defaultShipment = new Shipment("SH-000");
+            //Shipment fullShipment = new Shipment("SH-001", "Book", 0.5, 30, originalAddress);
+            //defaultShipment.PrintShipment();
+            //Console.WriteLine();
+            //fullShipment.PrintShipment();
             #endregion
             #region Question(6)
             /* Part 02 - Practical - 3
@@ -124,16 +124,32 @@ namespace SmartDeliverySystem
                  - UpdateDeliveryFee(decimal newFee): updates the fee only when newFee is greater than 0.
                  - PrintShipment(): prints all shipment information, including the estimated cost.
             */
-            fullShipment.UpdateDeliveryFee(-10);                                          // ignored
-            Console.WriteLine("Fee after invalid update: " + fullShipment.DeliveryFee);
-            fullShipment.UpdateDeliveryFee(60);                                           // accepted
-            Console.WriteLine("Fee after valid update: " + fullShipment.DeliveryFee);
-            fullShipment.PrintShipment();
+            //fullShipment.UpdateDeliveryFee(-10);                                          // ignored
+            //Console.WriteLine("Fee after invalid update: " + fullShipment.DeliveryFee);
+            //fullShipment.UpdateDeliveryFee(60);                                           // accepted
+            //Console.WriteLine("Fee after valid update: " + fullShipment.DeliveryFee);
+            //fullShipment.PrintShipment();
             #endregion
-
-
-
-
+            #region Question(7)
+            /* Part 02 - Practical - 5
+               Create a DeliveryCenter struct (as a struct for this assignment) that stores up to
+               10 shipments using a private Shipment[] array.
+                 - Integer indexer: returns the shipment at the given position, allows replacing a
+                   shipment, getter returns default if index invalid, setter does nothing if invalid.
+                 - String indexer: returns the first shipment with the matching tracking code,
+                   or default if not found.
+                 - AddShipment method: adds to the first available position, returns true if added,
+                   false if the delivery center is full.
+            */
+            DeliveryCenter testCenter = new DeliveryCenter();
+            Console.WriteLine("\n--- Question 7: DeliveryCenter Test ---");
+            Console.WriteLine("Add 1: " + testCenter.AddShipment(new Shipment("A-1")));
+            Console.WriteLine("Add 2: " + testCenter.AddShipment(new Shipment("A-2")));
+            Console.WriteLine("Index 1 => " + testCenter[1].TrackingCode);
+            Console.WriteLine("Index 50 (invalid) => " + (testCenter[50].TrackingCode ?? "default"));
+            Console.WriteLine("Search 'A-2' => " + testCenter["A-2"].TrackingCode);
+            Console.WriteLine("Search 'zzz' => " + (testCenter["zzz"].TrackingCode ?? "default"));
+            #endregion
 
         }
     }
