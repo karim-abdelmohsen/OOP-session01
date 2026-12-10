@@ -141,14 +141,96 @@ namespace SmartDeliverySystem
                  - AddShipment method: adds to the first available position, returns true if added,
                    false if the delivery center is full.
             */
-            DeliveryCenter testCenter = new DeliveryCenter();
-            Console.WriteLine("\n--- Question 7: DeliveryCenter Test ---");
-            Console.WriteLine("Add 1: " + testCenter.AddShipment(new Shipment("A-1")));
-            Console.WriteLine("Add 2: " + testCenter.AddShipment(new Shipment("A-2")));
-            Console.WriteLine("Index 1 => " + testCenter[1].TrackingCode);
-            Console.WriteLine("Index 50 (invalid) => " + (testCenter[50].TrackingCode ?? "default"));
-            Console.WriteLine("Search 'A-2' => " + testCenter["A-2"].TrackingCode);
-            Console.WriteLine("Search 'zzz' => " + (testCenter["zzz"].TrackingCode ?? "default"));
+            //DeliveryCenter testCenter = new DeliveryCenter();
+            //Console.WriteLine("\n--- Question 7: DeliveryCenter Test ---");
+            //Console.WriteLine("Add 1: " + testCenter.AddShipment(new Shipment("A-1")));
+            //Console.WriteLine("Add 2: " + testCenter.AddShipment(new Shipment("A-2")));
+            //Console.WriteLine("Index 1 => " + testCenter[1].TrackingCode);
+            //Console.WriteLine("Index 50 (invalid) => " + (testCenter[50].TrackingCode ?? "default"));
+            //Console.WriteLine("Search 'A-2' => " + testCenter["A-2"].TrackingCode);
+            //Console.WriteLine("Search 'zzz' => " + (testCenter["zzz"].TrackingCode ?? "default"));
+            #endregion
+            #region Question(8)
+            /* Part 02 - Practical - 6
+               In Main, build a Console Application that:
+                 a) Creates a DeliveryCenter.
+                 b) Reads data for three shipments from the user.
+                 c) Creates each Shipment and adds it to the DeliveryCenter.
+                 d) Prints the three shipments using the integer indexer.
+                 e) Asks the user to enter a tracking code.
+                 f) Searches for the shipment using the string indexer.
+                 g) Prints the shipment if found; otherwise prints: Shipment not found.
+                 h) Demonstrates the DeliveryAddress struct copy behavior.
+            */
+            Console.WriteLine("\n================ Smart Delivery Management System ================");
+
+            // a) Create a DeliveryCenter
+            DeliveryCenter center = new DeliveryCenter();
+
+            // b) + c) Read three shipments and add them
+            for (int i = 1; i <= 3; i++)
+            {
+                Console.WriteLine($"\nEnter Shipment {i} Data");
+
+                Console.Write("Tracking Code: ");
+                string code = Console.ReadLine();
+
+                Console.Write("Description: ");
+                string description = Console.ReadLine();
+
+                Console.Write("Weight: ");
+                double.TryParse(Console.ReadLine(), out double weight);
+
+                Console.Write("Delivery Fee: ");
+                decimal.TryParse(Console.ReadLine(), out decimal fee);
+
+                Console.Write("City: ");
+                string city = Console.ReadLine();
+
+                Console.Write("Street: ");
+                string street = Console.ReadLine();
+
+                Console.Write("Building Number: ");
+                int.TryParse(Console.ReadLine(), out int building);
+
+                DeliveryAddress destination = new DeliveryAddress(city, street, building);
+                Shipment shipment = new Shipment(code, description, weight, fee, destination);
+
+                if (center.AddShipment(shipment))
+                    Console.WriteLine("\nShipment added successfully.");
+                else
+                    Console.WriteLine("\nDelivery center is full.");
+            }
+
+            // d) Print the three shipments using the integer indexer
+            Console.WriteLine("\n--- All Shipments ---");
+            for (int i = 0; i < 3; i++)
+            {
+                center[i].PrintShipment();
+                Console.WriteLine();
+            }
+
+            // e) Ask for a tracking code
+            Console.Write("Enter a tracking code to search: ");
+            string searchCode = Console.ReadLine();
+
+            // f) Search using the string indexer
+            Shipment found = center[searchCode];
+
+            // g) Print if found, otherwise "Shipment not found."
+            if (found.TrackingCode != null)
+                Console.WriteLine($"Shipment found: {found.TrackingCode} - {found.Description}");
+            else
+                Console.WriteLine("Shipment not found.");
+
+            // h) Demonstrate the DeliveryAddress struct copy behavior
+            Console.WriteLine("\n--- Struct Copy Test ---");
+            DeliveryAddress original = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+            DeliveryAddress copy = original;
+            copy.Street = "Makram Ebeid Street";
+            copy.BuildingNumber = 20;
+            Console.WriteLine("Original Address: " + original.GetFullAddress());
+            Console.WriteLine("Copied Address: " + copy.GetFullAddress());
             #endregion
 
         }
