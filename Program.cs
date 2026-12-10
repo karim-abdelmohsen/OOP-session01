@@ -118,6 +118,20 @@ namespace SmartDeliverySystem
             Console.WriteLine();
             fullShipment.PrintShipment();
             #endregion
+            #region Question(6)
+            /* Part 02 - Practical - 3
+               Add the following methods to Shipment:
+                 - UpdateDeliveryFee(decimal newFee): updates the fee only when newFee is greater than 0.
+                 - PrintShipment(): prints all shipment information, including the estimated cost.
+            */
+            fullShipment.UpdateDeliveryFee(-10);                                          // ignored
+            Console.WriteLine("Fee after invalid update: " + fullShipment.DeliveryFee);
+            fullShipment.UpdateDeliveryFee(60);                                           // accepted
+            Console.WriteLine("Fee after valid update: " + fullShipment.DeliveryFee);
+            fullShipment.PrintShipment();
+            #endregion
+
+
 
 
 
