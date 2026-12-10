@@ -5,37 +5,70 @@ namespace SmartDeliverySystem;
     {
         static void Main(string[] args)
         {
-            #region Question(1)
-            /* Part 01 - Question 1
-               Consider the following code:
-               public struct DeliveryAddress { public string City; public string Street; }
-               public class Customer { public string Name; }
+        #region Question(1)
+        /* Part 01 - Question 1
+           Consider the following code:
+           public struct DeliveryAddress { public string City; public string Street; }
+           public class Customer { public string Name; }
 
-               a) What happens when a DeliveryAddress variable is copied into another variable
-                  and the copy is modified?
-               b) What happens when a Customer variable is copied into another variable
-                  and one variable modifies the object?
-            */
-            // ANSWER :
-            // a) DeliveryAddress is a STRUCT (value type): copying creates a completely
-            //    independent copy of the data. Modifying the copy does NOT affect the original.
-            //
-            // b) Customer is a CLASS (reference type): copying copies only the reference,
-            //    so both variables point to the SAME object in the heap.
-            //    Modifying the object through one variable is visible through the other.
+           a) What happens when a DeliveryAddress variable is copied into another variable
+              and the copy is modified?
+           b) What happens when a Customer variable is copied into another variable
+              and one variable modifies the object?
+        */
+        // ANSWER :
+        // a) DeliveryAddress is a STRUCT (value type): copying creates a completely
+        //    independent copy of the data. Modifying the copy does NOT affect the original.
+        //
+        // b) Customer is a CLASS (reference type): copying copies only the reference,
+        //    so both variables point to the SAME object in the heap.
+        //    Modifying the object through one variable is visible through the other.
 
-          
-            DemoAddress a1 = new DemoAddress { City = "Cairo", Street = "Tahrir" };
-            DemoAddress a2 = a1;                                            // copy of the values
-            a2.City = "Giza";
-            Console.WriteLine($"Struct => a1: {a1.City}, a2: {a2.City}");   // Cairo, Giza
 
-            DemoCustomer c1 = new DemoCustomer { Name = "Ali" };
-            DemoCustomer c2 = c1;                                           // copy of the reference
-            c2.Name = "Omar";
-            Console.WriteLine($"Class  => c1: {c1.Name}, c2: {c2.Name}");   // Omar, Omar
-            #endregion
+        //DemoAddress a1 = new DemoAddress { City = "Cairo", Street = "Tahrir" };
+        //DemoAddress a2 = a1;                                            // copy of the values
+        //a2.City = "Giza";
+        //Console.WriteLine($"Struct => a1: {a1.City}, a2: {a2.City}");   // Cairo, Giza
 
-        }
+        //DemoCustomer c1 = new DemoCustomer { Name = "Ali" };
+        //DemoCustomer c2 = c1;                                           // copy of the reference
+        //c2.Name = "Omar";
+        //Console.WriteLine($"Class  => c1: {c1.Name}, c2: {c2.Name}");   // Omar, Omar
+        #endregion
+        #region Question(2)
+        /* Part 01 - Question 2
+           Consider the following struct:
+           public struct Shipment
+           {
+               public string Description;
+               public double Weight;
+               public decimal DeliveryFee;
+           }
+
+           a) Identify at least three problems with this design from an encapsulation perspective.
+           b) How can private fields and public properties improve this design?
+        */
+        // ANSWER :
+        a) Problems:
+        1 - All fields are public, so any code can read / write them directly(no control).
+            2- No validation: Weight or DeliveryFee can be negative/zero,
+               and Description can be null, empty or whitespace.
+            3- No way to make a value read-only (e.g.a tracking code) or restrict who can set it
+               (e.g.DeliveryFee should only be changed through a controlled method).
+            4- The internal representation is exposed: changing a field's type/name later
+               breaks every piece of code that uses it.
+            5- Calculated values (like estimated cost) can't be kept consistent automatically.
+        
+         b) Using private fields + public properties:
+            1- Fields become hidden(private); the outside world only uses properties.
+            2- The set accessor can validate the value and reject invalid data
+               (keeping the previous valid value).
+            3- We can make properties read-only(get only) or give them a private setter.
+            4- We can change the internal implementation later without breaking users.
+            5- We can add calculated properties(e.g.EstimatedCost) that are computed on request.
+        #endregion
+
+
     }
+}
 
